@@ -142,8 +142,8 @@ export function ShowcaseStrip() {
       if (!alive) return;
       const seen = new Set<string>();
       const unique = d.scenes.filter((s) => {
-        if (!s?.url || seen.has(s.url)) return false;
-        seen.add(s.url);
+        if (!s?.url || !s?.title || seen.has(s.title)) return false;
+        seen.add(s.title);
         return true;
       });
       const mixed = [...unique].sort((a, b) => {
