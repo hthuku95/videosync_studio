@@ -17,7 +17,7 @@ import './styles.css';
 import { API_BASE } from './config';
 const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || 'https://calendly.com/videosync-support/30min';
 const FREELANCE_LANDING_URL = import.meta.env.VITE_FREELANCE_LANDING_URL || 'https://contra.com/s/NekNslBc-holiday-marketing-video-for-saa-s-and-websites';
-const FREELANCE_EDUCATION_URL = import.meta.env.VITE_FREELANCE_EDUCATION_URL || 'https://www.peopleperhour.com/hourlie/create-10-educational-animation-videos-on-any-topic/1138113?ref=similar-hourlie';
+const FREELANCE_EDUCATION_URL = import.meta.env.VITE_FREELANCE_EDUCATION_URL || 'https://contra.com/s/NekNslBc-holiday-marketing-video-for-saa-s-and-websites';
 
 type Service = {
   id: string;
