@@ -4,17 +4,49 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, max-age=0" },
-        { "key": "CDN-Cache-Control", "value": "no-store" },
-        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        },
+        {
+          "key": "CDN-Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Vercel-CDN-Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/delivery/:id", "destination": "https://videosync.ink/delivery/:id" },
-    { "source": "/delivery/:id/stream", "destination": "https://videosync.ink/delivery/:id/stream" },
-    { "source": "/delivery/:id/clip/:idx", "destination": "https://videosync.ink/delivery/:id/clip/:idx" },
-    { "source": "/delivery/:id/feedback", "destination": "https://videosync.ink/delivery/:id/feedback" },
-    { "source": "/delivery/:path*", "destination": "https://videosync.ink/delivery/:path*" }
+    {
+      "source": "/rush",
+      "destination": "https://videosync.ink/rush"
+    },
+    {
+      "source": "/api/paypal/:path*",
+      "destination": "https://videosync.ink/api/paypal/:path*"
+    },
+    {
+      "source": "/delivery/:id",
+      "destination": "https://videosync.ink/delivery/:id"
+    },
+    {
+      "source": "/delivery/:id/stream",
+      "destination": "https://videosync.ink/delivery/:id/stream"
+    },
+    {
+      "source": "/delivery/:id/clip/:idx",
+      "destination": "https://videosync.ink/delivery/:id/clip/:idx"
+    },
+    {
+      "source": "/delivery/:id/feedback",
+      "destination": "https://videosync.ink/delivery/:id/feedback"
+    },
+    {
+      "source": "/delivery/:path*",
+      "destination": "https://videosync.ink/delivery/:path*"
+    }
   ]
 }
