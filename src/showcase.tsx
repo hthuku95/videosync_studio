@@ -35,7 +35,8 @@ const TTL_MS = 5 * 60_000;
 async function getShowcase(): Promise<ShowcaseVideo[]> {
   if (cached && Date.now() - cached.at < TTL_MS) return cached.videos;
   try {
-    const res = await fetch(`${API_BASE}/api/showcase`, { cache: 'no-store' });
+    const ids = CURATED.map((item) => item.id).join(',');
+    const res = await fetch(`${API_BASE}/api/showcase?ids=${encodeURIComponent(ids)}`, { cache: 'no-store' });
     const d = await res.json();
     const videos: ShowcaseVideo[] = Array.isArray(d?.videos) ? d.videos : [];
     cached = { videos, at: Date.now() };
