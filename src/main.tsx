@@ -14,7 +14,6 @@ import { studioTheme } from './theme';
 import { ShowcaseStrip } from './showcase';
 import './styles.css';
 
-import { API_BASE } from './config';
 const CALENDLY_URL = import.meta.env.VITE_CALENDLY_URL || 'https://calendly.com/videosync-support/30min';
 const FREELANCE_LANDING_URL = import.meta.env.VITE_FREELANCE_LANDING_URL || 'https://contra.com/s/NekNslBc-holiday-marketing-video-for-saa-s-and-websites';
 const FREELANCE_EDUCATION_URL = import.meta.env.VITE_FREELANCE_EDUCATION_URL || 'https://contra.com/s/NekNslBc-holiday-marketing-video-for-saa-s-and-websites';
@@ -36,11 +35,11 @@ const services: Service[] = [
     price: '$100 – $200',
     buyer: 'SaaS founders, business owners, consultants, marketers',
     promise:
-      'Send us your website URL. We crawl it, learn your business, and deliver 10 to 30 animated videos (how-to, marketing, product demos, explainers, testimonials, brand stories) — fully produced and delivered to you. No work on your end.',
+      'Send us your website URL. We research your business and deliver 10 to 30 animated videos (how-to, marketing, product demos, explainers, testimonials, brand stories) — fully produced and delivered to you. No work on your end.',
     deliverables: [
       '10 to 30 animated videos from your website',
       'Any video type: how-to, marketing, product demo, explainer, testimonial',
-      'Generated from your site content (no templates)',
+      'Built from your site content — never templates',
       'Downloadable delivery page with all videos',
       '15-min strategy call included',
     ],
@@ -68,7 +67,7 @@ const services: Service[] = [
 const steps = [
   'Book a 15-minute call via Calendly to discuss your needs.',
   'We agree on scope (10–30 videos, type, style) and you pay a deposit via our freelance escrow link.',
-  'We generate all videos internally and deliver a branded link with everything ready to download.',
+  'We produce all videos internally and deliver a branded link with everything ready to download.',
   'You review, request revisions, and we finalize. Remaining balance released on completion.',
 ];
 
@@ -125,7 +124,47 @@ function ServiceCard({ svc }: { svc: Service }) {
   );
 }
 
+function StudioLegalPage({ kind }: { kind: 'terms' | 'privacy' }) {
+  const isTerms = kind === 'terms';
+  return (
+    <ThemeProvider theme={studioTheme}>
+      <CssBaseline />
+      <Box component="main" sx={{ py: { xs: 5, md: 8 }, minHeight: '100dvh' }}>
+        <Container maxWidth="md">
+          <Typography variant="overline" color="primary">VideoSync Studio</Typography>
+          <Typography variant="h2" gutterBottom>{isTerms ? 'Terms of Service' : 'Privacy Policy'}</Typography>
+          <Paper sx={{ p: { xs: 2.5, md: 4 }, mt: 2 }}>
+            <Stack spacing={2}>
+              {isTerms ? (
+                <>
+                  <Typography variant="body2" color="text.secondary">Last updated: December 28, 2026</Typography>
+                  <Typography variant="body1">VideoSync Studio provides done-for-you video production services. You send a brief, reference materials and brand guidance; we plan, design, produce and deliver the agreed videos.</Typography>
+                  <Typography variant="body1">Scope, deliverables, timelines and revision rounds are confirmed in the written quote or order. You own the final delivered videos once payment is complete. Source materials you provide remain yours.</Typography>
+                  <Typography variant="body1">We produce original work for your brief. You are responsible for ensuring claims, logos and materials you supply are accurate and authorised for use. Additional work or extra revision rounds outside the agreed scope may be quoted separately.</Typography>
+                </>
+              ) : (
+                <>
+                  <Typography variant="body2" color="text.secondary">Last updated: December 28, 2026</Typography>
+                  <Typography variant="body1">We collect only the information needed to produce and deliver your videos: contact details, project brief, brand assets, payment confirmations and delivery records.</Typography>
+                  <Typography variant="body1">Your brief and supplied materials are used to produce your videos and provide support. We do not sell your personal information or publish your material without permission.</Typography>
+                  <Typography variant="body1">We use trusted service providers for hosting, payment processing and delivery. Contact us if you have questions or want your project records removed.</Typography>
+                </>
+              )}
+              <Box sx={{ pt: 1 }}>
+                <Button variant="contained" href="/">Back to Studio</Button>
+              </Box>
+            </Stack>
+          </Paper>
+        </Container>
+      </Box>
+    </ThemeProvider>
+  );
+}
+
 function App() {
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  if (pathname === '/terms') return <StudioLegalPage kind="terms" />;
+  if (pathname === '/privacy') return <StudioLegalPage kind="privacy" />;
   const ref = new URLSearchParams(window.location.search).get('ref');
   if (ref) localStorage.setItem('vs_ref', ref);
 
@@ -158,7 +197,7 @@ function App() {
               </Typography>
               <Typography variant="subtitle1" color="text.secondary" sx={{ maxWidth: 620 }}>
                 VideoSync Studio is the done-for-you arm of VideoSync. Send us your website URL or lesson
-                topic — we crawl, learn, and produce 10 to 30 animated videos tailored to your brand.
+                topic — we research your business and produce 10 to 30 animated videos tailored to your brand.
                 No software to learn, no rendering to manage.
               </Typography>
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4 }}>
@@ -264,11 +303,11 @@ function App() {
         {/* FOOTER */}
         <Box component="footer" sx={{ borderTop: '1px solid', borderColor: 'divider', py: 4, mt: 2, textAlign: 'center' }}>
           <Typography variant="body2" color="text.secondary">
-            VideoSync Studio — AI-agent video production. Produce more content for less. No studio, no crew, no waiting.
+            VideoSync Studio — Professional video production. More content for less. No studio, no crew, no waiting.
           </Typography>
           <Typography variant="body2" sx={{ mt: 1 }}>
-            <a href={`${API_BASE}/terms`} style={{ color: '#64748b', textDecoration: 'none' }}>Terms</a> ·{' '}
-            <a href={`${API_BASE}/privacy`} style={{ color: '#64748b', textDecoration: 'none' }}>Privacy</a>
+            <a href="/terms" style={{ color: '#64748b', textDecoration: 'none' }}>Terms</a> ·{' '}
+            <a href="/privacy" style={{ color: '#64748b', textDecoration: 'none' }}>Privacy</a>
           </Typography>
         </Box>
       </Box>
