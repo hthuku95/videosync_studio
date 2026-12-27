@@ -45,6 +45,10 @@
       "destination": "https://videosync.ink/delivery/:id/feedback"
     },
     {
+      "source": "/delivery/:id/revisions",
+      "destination": "https://videosync.ink/delivery/:id/revisions"
+    },
+    {
       "source": "/delivery/:path*",
       "destination": "https://videosync.ink/delivery/:path*"
     }
