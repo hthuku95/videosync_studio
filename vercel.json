@@ -29,6 +29,26 @@
       "destination": "https://videosync.ink/api/paypal/:path*"
     },
     {
+      "source": "/admin",
+      "destination": "https://videosync.ink/admin"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://videosync.ink/admin/:path*"
+    },
+    {
+      "source": "/api/admin/:path*",
+      "destination": "https://videosync.ink/api/admin/:path*"
+    },
+    {
+      "source": "/api/auth/:path*",
+      "destination": "https://videosync.ink/api/auth/:path*"
+    },
+    {
+      "source": "/studio/order/:token",
+      "destination": "https://videosync.ink/studio/order/:token"
+    },
+    {
       "source": "/delivery/:id",
       "destination": "https://videosync.ink/delivery/:id"
     },
